@@ -1,0 +1,5 @@
+/home/kamil/University/Numerical-Methods/Project06/build/CMakeFiles/main.dir
+/home/kamil/University/Numerical-Methods/Project06/build/CMakeFiles/mainA.dir
+/home/kamil/University/Numerical-Methods/Project06/build/CMakeFiles/mainB.dir
+/home/kamil/University/Numerical-Methods/Project06/build/CMakeFiles/edit_cache.dir
+/home/kamil/University/Numerical-Methods/Project06/build/CMakeFiles/rebuild_cache.dir

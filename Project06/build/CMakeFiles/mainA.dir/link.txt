@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/mainA.dir/link.d CMakeFiles/mainA.dir/src/main.cpp.o -o mainA  /usr/lib64/libopenblas.so
