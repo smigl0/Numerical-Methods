@@ -1,0 +1,97 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{float}
+
+\graphicspath{{../plot/}}
+
+\begin{document}
+
+\title{Lab 6 - Polynomial Fitting with SVD}
+\author{Kamil Śmigielski}
+\maketitle
+
+\section{Introduction}
+
+We fit polynomials to data $y = x \cos(x)$ on $[0, 3\pi]$ using SVD. The goal is to find polynomial coefficients 
+$c_0, c_1, \ldots, c_{n-1}$ that best approximate the given data by solving the least-squares problem:
+\[
+\min_{\mathbf{c}} \|A\mathbf{c} - \mathbf{y}\|_2^2
+\]
+where the design matrix is $A_{ij} = x_i^j$.
+
+\section{Method}
+
+We construct the design matrix $A$ with $A_{ij} = x_i^j$ using equally-spaced data points on $[0, 3\pi]$. 
+Using SVD decomposition $A = U\Sigma V^T$, we solve for coefficients:
+\[
+\mathbf{c} = V\Sigma^{-1}U^T \mathbf{y}
+\]
+The condition number $\kappa(A) = \sigma_{\max}/\sigma_{\min}$ indicates numerical stability. We evaluate fit quality using RMS error.
+
+\section{Results}
+
+\textbf{Case 1: 8 points, degree 5}
+\begin{itemize}
+    \item Design matrix: $8 \times 6$
+    \item Condition number: $\kappa = 3.17 \times 10^5$
+    \item RMS error: 0.59
+    \item Behavior: Underfitted and inaccurate
+\end{itemize}
+
+\textbf{Case 2: 30 points, degree 9} ✓
+\begin{itemize}
+    \item Design matrix: $30 \times 10$
+    \item Condition number: $\kappa = 2.13 \times 10^{10}$
+    \item RMS error: 0.011
+    \item Behavior: Most accurate out of all ran approximations
+\end{itemize}
+
+\textbf{Case 3: 30 points, degree 19}
+\begin{itemize}
+    \item Design matrix: $30 \times 20$
+    \item Condition number: $\kappa = 1.52 \times 10^{22}$
+    \item RMS error: 0.73
+    \item Behavior: Overfitted and loss of accuracy 
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{poly6.png}
+    \caption{Case 1: Underfitted}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{poly10.png}
+    \caption{Case 2: Optimal fit}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{poly20.png}
+    \caption{case 3: overfitted}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.6\textwidth]{all.png}
+    \caption{All approximations}
+\end{figure}
+
+\section{Discussion}
+
+Case 2 achieves the best fit with RMS error of 0.011. Case 1 underfits because degree 5 is insufficient 
+to capture the oscillatory behavior of $x \cos(x)$. Case 3 fails due to overfitting: too many parameters 
+(20 for 30 points) cause the polynomial to oscillate wildly (Runge's phenomenon) while the condition number 
+$\kappa \approx 10^{22}$ exceeds double precision limits ($\sim 10^{15}$), making the solution unreliable.
+
+\section{Conclusion}
+
+SVD correctly solves the least-squares problem. The key finding is that polynomial degree must be chosen carefully: 
+Case 2 (degree 9) balances model complexity with numerical stability and achieves the best fit. 
+More parameters do not guarantee better results; excessive degree leads to overfitting and numerical instability.
+
+\end{document}

@@ -8,7 +8,7 @@
 #include <filesystem>
 
 #include <math.h>
-#include<openblas/lapacke.h>
+#include<lapacke.h>
 
 #include "functions.cpp"
 
@@ -119,6 +119,19 @@ int main(){
   for (int j = 0; j < UNKNOWN_COEFFICIENTS; ++j) {
     coeffs_stream << std::setprecision(15) << coeffs[j] << ",";
   }
+
+  // COMPUTE AND SAVE RMS ERROR
+  double rms_sum = 0.0;
+  int idx = 0;
+  for (const auto& [x, y] : data_points) {
+    double fitted = 0.0;
+    for (int j = 0; j < UNKNOWN_COEFFICIENTS; ++j) {
+      fitted += coeffs[j] * std::pow(x, j);
+    }
+    rms_sum += (fitted - y) * (fitted - y);
+  }
+  std::ofstream rms_stream((std::ostringstream()<<"../data/RMS"<<UNKNOWN_COEFFICIENTS<<".csv").str());
+  rms_stream << std::sqrt(rms_sum / DATA_POINTS);
 
   // ACCURACY CHECKING
   std::cout<<std::scientific<<"Largest difference between original and reconstructed matrix: "<<max_matrix_difference_residual<<std::endl;
